@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  calculator-app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./src:/app:delegated
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    command: python app.py
+    restart: unless-stopped

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四則演算アプリ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>四則演算アプリ</h1>
+        
+        <div class="calculator">
+            <div class="input-group">
+                <label for="num1">数値1:</label>
+                <input type="number" id="num1" step="any" placeholder="数値を入力">
+            </div>
+            
+            <div class="input-group">
+                <label for="operation">演算子:</label>
+                <select id="operation">
+                    <option value="+">+ (加算)</option>
+                    <option value="-">- (減算)</option>
+                    <option value="*">× (乗算)</option>
+                    <option value="/">÷ (除算)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="num2">数値2:</label>
+                <input type="number" id="num2" step="any" placeholder="数値を入力">
+            </div>
+            
+            <button onclick="calculate()" class="calculate-btn">計算実行</button>
+            
+            <div class="result" id="result">
+                <p>結果がここに表示されます</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function calculate() {
+            const num1 = document.getElementById('num1').value;
+            const num2 = document.getElementById('num2').value;
+            const operation = document.getElementById('operation').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!num1 || !num2) {
+                resultDiv.innerHTML = '<p class="error">数値を入力してください</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        num1: num1,
+                        num2: num2,
+                        operation: operation
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<p class="success">結果: ${data.result}</p>`;
+                } else {
+                    resultDiv.innerHTML = `<p class="error">エラー: ${data.error}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">通信エラーが発生しました</p>';
+            }
+        }
+        
+        // Enterキーで計算実行
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
