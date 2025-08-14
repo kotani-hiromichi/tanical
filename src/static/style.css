@@ -6,7 +6,26 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* 明るい背景オプション - お好みに応じて変更してください */
+    
+    /* オプション1: 明るい青系グラデーション（デフォルト） */
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    
+    /* オプション2: 明るい緑系グラデーション */
+    /* background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); */
+    
+    /* オプション3: 明るいピンク系グラデーション */
+    /* background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); */
+    
+    /* オプション4: 明るいオレンジ系グラデーション */
+    /* background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); */
+    
+    /* オプション5: シンプルな明るい背景 */
+    /* background: #f8f9fa; */
+    
+    /* オプション6: 明るい紫系グラデーション */
+    /* background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); */
+    
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -17,9 +36,11 @@ body {
     background: white;
     padding: 2rem;
     border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     width: 100%;
     max-width: 500px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 h1 {
@@ -52,15 +73,17 @@ input, select {
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
 }
 
 input:focus, select:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #74b9ff;
+    background: white;
 }
 
 .calculate-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
     color: white;
     border: none;
     padding: 1rem;
@@ -68,11 +91,13 @@ input:focus, select:focus {
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(116, 185, 255, 0.3);
 }
 
 .calculate-btn:hover {
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(116, 185, 255, 0.4);
 }
 
 .calculate-btn:active {
@@ -88,6 +113,7 @@ input:focus, select:focus {
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
 }
 
 .result p {
